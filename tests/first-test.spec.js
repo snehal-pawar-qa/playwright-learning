@@ -1,7 +1,13 @@
 const { test, expect } = require('@playwright/test');
 
-test('My first Playwright test', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test('Login page test', async ({ page }) => {
+  await page.goto('https://practicetestautomation.com/practice-test-login/');
 
-  await expect(page).toHaveTitle(/Playwright/);
+  await page.locator('#username').fill('student');
+
+  await page.locator('#password').fill('Password123');
+
+  await page.locator('#submit').click();
+
+  await expect(page).toHaveURL(/logged-in-successfully/);
 });
